@@ -1,7 +1,9 @@
 
 import { useEffect, useState } from 'react'
 import './App.css'
-
+import AdminLogin from './pages/AdminLogin'
+import AdminDashboard from './pages/AdminDashboard'
+import UserLogin from './pages/UserLogin'
 type Mode = 'charge' | 'discharge'
 
 function App() {
@@ -98,7 +100,10 @@ function App() {
     setIsPlaying(true)
   }
 
-  return (
+if (window.location.pathname === '/admin/login') return <AdminLogin />  
+  if (window.location.pathname === '/login') return <UserLogin />
+  if (window.location.pathname === '/admin') return <AdminDashboard />
+return (
     <main className="lab-app" dir="ltr">
 
       <header className="lab-header">
