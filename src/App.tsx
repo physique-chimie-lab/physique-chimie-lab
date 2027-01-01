@@ -4,6 +4,7 @@ import './App.css'
 import AdminLogin from './pages/AdminLogin'
 import AdminDashboard from './pages/AdminDashboard'
 import UserLogin from './pages/UserLogin'
+import SubscriberDashboard from './pages/SubscriberDashboard'
 type Mode = 'charge' | 'discharge'
 
 function App() {
@@ -11,7 +12,7 @@ function App() {
   const [labAccess, setLabAccess] = useState<'checking' | 'allowed' | 'denied'>('checking')
 
   useEffect(() => {
-    if (window.location.pathname !== '/lab') return
+    if (!['/lab', '/dashboard'].includes(window.location.pathname)) return
 
     let active = true
 
@@ -133,11 +134,12 @@ function App() {
     setIsPlaying(true)
   }
 
-if (window.location.pathname === '/lab' && labAccess !== 'allowed') return <main>Vérification de votre licence...</main>
+if (['/lab', '/dashboard'].includes(window.location.pathname) && labAccess !== 'allowed') return <main>Vérification de votre licence...</main>
 
   if (window.location.pathname === '/admin/login') return <AdminLogin />  
   if (window.location.pathname === '/login') return <UserLogin />
   if (window.location.pathname === '/admin') return <AdminDashboard />
+if (window.location.pathname === '/dashboard') return <SubscriberDashboard />
 
 if (window.location.pathname === '/') {
   return (
