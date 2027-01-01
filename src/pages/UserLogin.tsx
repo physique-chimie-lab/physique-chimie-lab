@@ -33,7 +33,7 @@ export default function UserLogin() {
       return
     }
 
-    window.location.href = '/'
+    window.location.href = '/lab'
   }
 
   return (

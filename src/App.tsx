@@ -1,4 +1,4 @@
-
+import { supabase } from './lib/supabase'
 import { useEffect, useState } from 'react'
 import './App.css'
 import AdminLogin from './pages/AdminLogin'
@@ -7,6 +7,39 @@ import UserLogin from './pages/UserLogin'
 type Mode = 'charge' | 'discharge'
 
 function App() {
+
+  const [labAccess, setLabAccess] = useState<'checking' | 'allowed' | 'denied'>('checking')
+
+  useEffect(() => {
+    if (window.location.pathname !== '/lab') return
+
+    let active = true
+
+    async function verifyAccess() {
+      const { data: { session } } = await supabase.auth.getSession()
+
+      if (!session) {
+        window.location.replace('/login')
+        return
+      }
+
+      const { data, error } = await supabase.rpc('claim_my_license')
+
+      if (error || !data) {
+        await supabase.auth.signOut()
+        window.location.replace('/login')
+        return
+      }
+
+      if (active) setLabAccess('allowed')
+    }
+
+    void verifyAccess()
+
+    return () => {
+      active = false
+    }
+  }, [])
   const [mode, setMode] = useState<Mode>('charge')
   const [resistance, setResistance] = useState(10)
   const [capacitance, setCapacitance] = useState(100)
@@ -100,10 +133,31 @@ function App() {
     setIsPlaying(true)
   }
 
-if (window.location.pathname === '/admin/login') return <AdminLogin />  
+if (window.location.pathname === '/lab' && labAccess !== 'allowed') return <main>Vérification de votre licence...</main>
+
+  if (window.location.pathname === '/admin/login') return <AdminLogin />  
   if (window.location.pathname === '/login') return <UserLogin />
   if (window.location.pathname === '/admin') return <AdminDashboard />
-return (
+
+if (window.location.pathname === '/') {
+  return (
+    <main style={{ minHeight: '100vh', background: '#071a35', color: 'white', fontFamily: 'Arial', textAlign: 'center', padding: '80px 20px' }}>
+      <div style={{ fontSize: '60px' }}>⚛</div>
+      <h1>PHYSIQUE & CHIMIE LAB</h1>
+      <h2>Explorer – Comprendre – Expérimenter – Réussir</h2>
+      <p style={{ maxWidth: '750px', margin: '25px auto', lineHeight: 1.8 }}>
+        Une plateforme pédagogique dédiée à l'apprentissage de la physique et de la chimie, à travers des cours, des expériences interactives et des simulations scientifiques.
+      </p>
+      <button onClick={() => window.location.href = '/login'}>
+        ACCÉDER À MON ESPACE
+      </button>
+      <br /><br />
+      <button onClick={() => window.location.href = '/admin/login'}>
+        ESPACE ADMINISTRATION
+      </button>
+    </main>
+  )
+}return (
     <main className="lab-app" dir="ltr">
 
       <header className="lab-header">
