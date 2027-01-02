@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { supabase } from '../lib/supabase'
 
 const courses = [
-  { title: 'Le condensateur – Dipôle RC', file: 'Chapitre_1_Condensateur_RC_sans_noms.pdf' },
+  { title: 'Le condensateur – Dipôle RC', file: 'Chapitre_1_Condensateur_RC_sans_noms (1).pdf' },
   { title: 'La bobine – Dipôle RL', file: 'Chapitre_2_Bobine_RL_sans_noms.pdf' },
   { title: 'Oscillations électriques libres', file: 'Chapitre_3_Oscillations_libres_sans_noms.pdf' },
   { title: 'Oscillations électriques forcées', file: 'Chapitre_4_Oscillations_forcees_sans_noms.pdf' },
