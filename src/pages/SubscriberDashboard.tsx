@@ -97,7 +97,21 @@ export default function SubscriberDashboard() {
             <div style={{ fontSize: '38px' }}>{section.icon}</div>
             <h2>{section.title}</h2>
             <p>{section.description}</p>
-            {section.title === 'Simulations' ? (
+{section.title === 'Cours' ? (
+  <button
+    onClick={() => window.location.href = '/courses'}
+    style={{
+      background: '#0878c9',
+      color: 'white',
+      border: 'none',
+      padding: '12px 20px',
+      borderRadius: '8px',
+      cursor: 'pointer',
+    }}
+  >
+    Accéder aux cours
+  </button>
+) : section.title === 'Simulations' ? (            
               <button
                 onClick={() => window.location.href = '/lab'}
                 style={{

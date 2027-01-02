@@ -5,6 +5,7 @@ import AdminLogin from './pages/AdminLogin'
 import AdminDashboard from './pages/AdminDashboard'
 import UserLogin from './pages/UserLogin'
 import SubscriberDashboard from './pages/SubscriberDashboard'
+import Courses from './pages/Courses'
 type Mode = 'charge' | 'discharge'
 
 function App() {
@@ -12,8 +13,7 @@ function App() {
   const [labAccess, setLabAccess] = useState<'checking' | 'allowed' | 'denied'>('checking')
 
   useEffect(() => {
-    if (!['/lab', '/dashboard'].includes(window.location.pathname)) return
-
+if (!['/lab', '/dashboard', '/courses'].includes(window.location.pathname)) return
     let active = true
 
     async function verifyAccess() {
@@ -134,12 +134,12 @@ function App() {
     setIsPlaying(true)
   }
 
-if (['/lab', '/dashboard'].includes(window.location.pathname) && labAccess !== 'allowed') return <main>Vérification de votre licence...</main>
-
+if (['/lab', '/dashboard', '/courses'].includes(window.location.pathname) && labAccess !== 'allowed') return <main>Vérification de votre licence...</main>
   if (window.location.pathname === '/admin/login') return <AdminLogin />  
   if (window.location.pathname === '/login') return <UserLogin />
   if (window.location.pathname === '/admin') return <AdminDashboard />
 if (window.location.pathname === '/dashboard') return <SubscriberDashboard />
+if (window.location.pathname === '/courses') return <Courses />
 
 if (window.location.pathname === '/') {
   return (
